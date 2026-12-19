@@ -5,7 +5,7 @@ window.heritageViews = {
     "wrap": true,
     "defaultRow": 1,
     "defaultColumn": 0,
-    "caption": "Exterior views show the tower, plinth and the surrounding stonework.",
+    "caption": "Follow the tower, plinth and surrounding stonework.",
     "presets": [
       [
         "Temple front",
@@ -13,12 +13,12 @@ window.heritageViews = {
         0
       ],
       [
-        "Side view",
+        "Temple side view",
         1,
         24
       ],
       [
-        "Rear elevation",
+        "Rear view",
         1,
         15
       ],
@@ -35,7 +35,7 @@ window.heritageViews = {
     "wrap": false,
     "defaultRow": 1,
     "defaultColumn": 8,
-    "caption": "The canopy, sculpted lintel and carved columns frame the entrance.",
+    "caption": "Look closely at the canopy, carved lintel and columns.",
     "presets": [
       [
         "Carved porch",
@@ -43,9 +43,9 @@ window.heritageViews = {
         8
       ],
       [
-        "Lintel",
-        0,
-        10
+        "Canopy and lintel",
+        2,
+        9
       ],
       [
         "Column bases",
@@ -60,22 +60,18 @@ window.heritageViews = {
     "wrap": false,
     "defaultRow": 1,
     "defaultColumn": 6,
-    "caption": "The inner chamber preserves a relief on the rear wall.",
+    "caption": "The central figure and attendants are carved into the rear wall.",
     "presets": [
-      [
-        "Inner chamber",
-        1,
-        6
-      ],
       [
         "Rear-wall relief",
         1,
         6
       ],
       [
-        "Carved platform",
-        2,
-        6
+        "Inner chamber",
+        1,
+        6,
+        "chamber"
       ]
     ]
   },
@@ -85,7 +81,7 @@ window.heritageViews = {
     "wrap": false,
     "defaultRow": 1,
     "defaultColumn": 12,
-    "caption": "The surviving carved upright and its original lower mouldings.",
+    "caption": "Examine the surviving upright and the mouldings at its base.",
     "presets": [
       [
         "Carved face",

@@ -2,6 +2,7 @@
   'use strict';
 
   const catalogue = window.heritageViews;
+  const assetRevision = '?v=ashapuri-detail-2';
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
   const wrap = (value, length) => (value % length + length) % length;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,12 +24,12 @@
     const images = new Map();
     const minus = panel.querySelector('[data-action=out]');
     const plus = panel.querySelector('[data-action=in]');
-    let group, view, row, column, presetIndex, resetIndex, zoom, x, y;
+    let group, angleGroup, view, row, column, presetIndex, resetIndex, zoom, x, y;
     let wantedUrl;
     let remainderX = 0, remainderY = 0;
 
     function byAngle(r, c) {
-      return 'media/' + group + '/' + r + '-' + String(c).padStart(2, '0') + '.webp';
+      return 'media/' + angleGroup + '/' + r + '-' + String(c).padStart(2, '0') + '.webp' + assetRevision;
     }
 
     function getImage(src) {
@@ -81,12 +82,13 @@
 
     function openPreset(index) {
       presetIndex = resetIndex = index;
-      const [label, startRow, startColumn] = view.presets[index];
+      const [label, startRow, startColumn, orbitGroup] = view.presets[index];
+      angleGroup = orbitGroup ?? group;
       row = startRow;
       column = startColumn;
       zoom = 1;
       x = y = remainderX = remainderY = 0;
-      display('media/' + group + '/view-' + index + '.webp');
+      display('media/' + group + '/view-' + index + '.webp' + assetRevision);
       frame.alt = label;
       caption.textContent = index ? label + ' · Rendered view' : view.caption;
       markPreset();
@@ -145,6 +147,21 @@
     minus.addEventListener('click', () => zoomBy(.8));
     plus.addEventListener('click', () => zoomBy(1.25));
     panel.querySelector('[data-action=reset]').addEventListener('click', () => openPreset(resetIndex));
+
+    const fullscreen = panel.querySelector('[data-action=fullscreen]');
+    if (fullscreen && document.fullscreenEnabled) {
+      const model = panel.querySelector('.model');
+      fullscreen.hidden = false;
+      fullscreen.addEventListener('click', () => {
+        const next = document.fullscreenElement === model ? document.exitFullscreen() : model.requestFullscreen();
+        next.catch(() => {});
+      });
+      model.addEventListener('fullscreenchange', () => {
+        const active = document.fullscreenElement === model;
+        fullscreen.textContent = active ? 'Exit full screen' : 'Full screen';
+        if (active) stage.focus({ preventScroll: true });
+      });
+    }
 
     stage.addEventListener('pointerdown', event => {
       if (event.button !== 0 && event.button !== 2) return;
