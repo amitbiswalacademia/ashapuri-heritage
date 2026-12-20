@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f1e7">
+  <meta name="description" content="Print the Ashapuri gateway field card or display it on a second screen to open the augmented reality view.">
+  <link rel="icon" href="assets/temple-mark.png">
+  <link rel="stylesheet" href="style.css?v=ashapuri-detail-2">
+  <link rel="stylesheet" href="ar.css">
+  <script src="ar-print.js" defer></script>
+  <title>Ashapuri gateway field card</title>
+</head>
+<body class="ar-print-page">
+<header class="shell ar-print-actions">
+  <a class="quiet-link" href="ar.html">Back to the camera viewer</a>
+  <button class="button" id="print-card" type="button">Print field card</button>
+</header>
+<main class="ar-card">
+  <header class="ar-card-header">
+    <p class="eyebrow">Ashapuri Temple Complex · Madhya Pradesh</p>
+    <h1>The carved<br>gateway</h1>
+    <p>Surviving stonework from Ashapuri, recorded in a 3D heritage survey by Amit Kumar Biswal.</p>
+  </header>
+
+  <figure class="ar-card-art">
+    <img src="assets/ar/views/1-00.webp" width="768" height="768" alt="Rendered survey of the carved gateway showing the upright and carved base">
+  </figure>
+
+  <section class="ar-card-codes" aria-label="Scan the field card">
+    <div class="ar-card-launch">
+      <div>
+        <h2>Open the AR viewer</h2>
+        <p>Scan this QR code with your phone camera, then tap <b>Start camera</b>.</p>
+      </div>
+      <a href="ar.html" aria-label="Open the Ashapuri AR viewer">
+        <img src="assets/ar/launch-qr.png" width="720" height="720" alt="QR code for the Ashapuri gateway AR viewer">
+      </a>
+    </div>
+    <div class="ar-card-target">
+      <h2>Aim here</h2>
+      <p>Lay the card flat. Keep the full square inside the camera view.</p>
+      <img src="assets/ar/tracker.png" width="720" height="720" alt="Black and white square that anchors the gateway to this page">
+    </div>
+  </section>
+  <footer class="ar-card-footer"><span>Ashapuri Heritage</span><a href="ar.html">amitbiswalacademia.github.io/ashapuri-heritage/ar.html</a></footer>
+</main>
+</body>
+</html>
