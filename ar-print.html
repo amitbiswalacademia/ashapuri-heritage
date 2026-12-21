@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="ar-print-document">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
   <meta name="description" content="Display or print the full-size tracking square for the Ashapuri gateway AR viewer.">
   <link rel="icon" href="assets/temple-mark.png">
   <link rel="stylesheet" href="style.css?v=ashapuri-detail-2">
-  <link rel="stylesheet" href="ar.css?v=full-size-card">
+  <link rel="stylesheet" href="ar.css?v=a4-card">
   <script src="ar-print.js" defer></script>
   <title>Ashapuri gateway field card</title>
 </head>
@@ -35,18 +35,21 @@
           <h2 id="ar-card-launch-title">Open the AR viewer</h2>
           <p>Scan this QR code with your phone, then tap <b>Start camera</b> and aim at the square above.</p>
         </div>
-        <a href="ar.html" aria-label="Open the Ashapuri AR viewer">
+        <a href="https://amitbiswalacademia.github.io/ashapuri-heritage/ar.html" aria-label="Open the Ashapuri AR viewer">
           <img src="assets/ar/launch-qr.png" width="720" height="720" alt="QR code for the Ashapuri gateway AR viewer">
         </a>
       </section>
     </div>
     <footer class="ar-card-footer">
       <span>Ashapuri Heritage</span>
-      <a href="ar.html">amitbiswalacademia.github.io/ashapuri-heritage/ar.html</a>
+      <a href="https://amitbiswalacademia.github.io/ashapuri-heritage/ar.html">amitbiswalacademia.github.io/ashapuri-heritage/ar.html</a>
     </footer>
     <div class="ar-print-actions">
       <a class="quiet-link" href="ar.html">Back to the camera viewer</a>
-      <button class="button" id="print-card" type="button">Print field card</button>
+      <div class="ar-print-buttons">
+        <a class="button" href="assets/ar/ashapuri-gateway-a4.pdf">Download A4 PDF</a>
+        <button class="button" id="print-card" type="button">Print field card</button>
+      </div>
     </div>
   </div>
 </main>

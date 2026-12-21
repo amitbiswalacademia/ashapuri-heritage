@@ -56,6 +56,7 @@
 .ar-card-footer{margin-top:.75rem;padding-top:.45rem;border-top:1px solid #d7c4aa;
   color:#574638;font-size:.76rem;overflow-wrap:anywhere}
 .ar-print-actions{padding-top:.8rem;font-size:.9rem}
+.ar-print-buttons{display:flex;flex-wrap:wrap;gap:.4rem}
 @media(max-width:740px){
   .ar-intro{display:grid;align-items:start;gap:.65rem}
   .ar-layout{grid-template-columns:minmax(0,1fr)}
@@ -63,22 +64,28 @@
 }
 
 @media(max-width:720px){
-  .ar-card-details{grid-template-columns:minmax(0,1fr);gap:.55rem;margin-top:.55rem}
-  .ar-card-summary,.ar-card-launch{padding:.6rem}
+  .ar-card-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:.55rem}
+  .ar-card-summary,.ar-card-launch{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;padding:.6rem}
+  .ar-card-art,.ar-card-launch a{justify-self:center;align-self:end}
+  .ar-card-header h1,.ar-card-launch h2{font-size:clamp(1.5rem,5.3vw,2.25rem)}
 }
-@page field-card{size:A4 portrait;margin:12mm}
+@page field-card{size:A4 portrait;margin:10mm}
 @media print{
+  .ar-print-document{background:#fff}
   .ar-print-page{page:field-card;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .ar-print-actions{display:none}
   .ar-card{break-inside:avoid}
   .ar-card-target,.ar-card-body{width:100%}
   .ar-card-body{padding:0}
-  .ar-card-guide{font-size:9pt;padding-block:2mm}
-  .ar-card-details{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:3mm;margin-top:3mm}
-  .ar-card-summary,.ar-card-launch{padding:3mm;gap:2mm}
-  .ar-card-header h1{font-size:25pt}
-  .ar-card-launch h2{font-size:17pt}
-  .ar-card-header>p:last-child,.ar-card-launch p{font-size:9pt}
-  .ar-card-art,.ar-card-launch img{width:24mm}
-  .ar-card-footer{margin-top:3mm;padding-top:2mm;font-size:8pt}
+  .ar-card-guide{font-size:10pt;padding-block:2.5mm}
+  .ar-card-details{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4mm;margin-top:4mm}
+  .ar-card-summary,.ar-card-launch{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;
+    align-items:center;min-height:37mm;padding:3.5mm;gap:2.7mm}
+  .ar-card-header h1{font-size:24pt}
+  .ar-card-launch h2{font-size:19pt}
+  .ar-card-header>p:last-child,.ar-card-launch p{font-size:9.5pt}
+  .ar-card-art,.ar-card-launch a{align-self:center}
+  .ar-card-art{width:25mm}
+  .ar-card-launch img{width:28mm}
+  .ar-card-footer{margin-top:4mm;padding-top:2mm;font-size:8pt}
 }
