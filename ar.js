@@ -8,13 +8,22 @@ const display = canvas.getContext('2d');
 const scan = document.createElement('canvas');
 const scanContext = scan.getContext('2d', { willReadFrequently: true });
 
-const markerId = 42;
+const exhibits = {
+  gateway: {
+    title: 'Gateway', markerId: 42, imageFolder: 'assets/ar/views',
+    pixelsPerUnit: 266, captureHeight: 1.08, unitsToMarker: .82,
+  },
+  temple: {
+    title: 'Temple', markerId: 89, imageFolder: 'assets/ar/temple/views',
+    pixelsPerUnit: 57, captureHeight: 3.20, unitsToMarker: .20,
+  },
+};
+const exhibit = exhibits[stage.dataset.exhibit ?? 'gateway'];
+const exhibitName = exhibit.title.toLowerCase();
+const searchMessage = 'Point the camera at the large black square on the ' + exhibitName + ' field card.';
 const elevations = [12, 31, 50, 69, 87];
 const orbitCount = 30;
 const radians = Math.PI / 180;
-const capturePixelsPerUnit = 266;
-const captureCenterAboveBase = 1.08;
-const modelUnitsToMarker = .82;
 const frameStore = new Map();
 const findMarker = new window.AR.Detector({
   dictionaryName: 'ARUCO_MIP_36h12',
@@ -82,13 +91,13 @@ async function openCamera() {
     await feed.play();
     if (version !== requestVersion) return;
     getFrame(1, 0);
-    loadingState('searching', 'Point the camera at the large black square on the field card.');
+    loadingState('searching', searchMessage);
     animation = requestAnimationFrame(runCamera);
   } catch (error) {
     if (version !== requestVersion) return;
     const message = error.name === 'NotAllowedError'
       ? 'Camera access is off. Allow it in your browser settings and try again.'
-      : 'Could not start a camera. You can still explore the gateway in the regular viewer.';
+      : 'Could not start a camera. You can still explore the ' + exhibitName + ' in the regular viewer.';
     releaseCamera(message);
   }
 }
@@ -119,8 +128,8 @@ function runCamera(now) {
   lastScan = now;
 
   scanContext.drawImage(feed, 0, 0, scan.width, scan.height);
-  const marker = findMarker.detect(scanContext.getImageData(0, 0, scan.width, scan.height))
-    .find(candidate => candidate.id === markerId);
+  const markers = findMarker.detect(scanContext.getImageData(0, 0, scan.width, scan.height));
+  const marker = markers.find(candidate => candidate.id === exhibit.markerId);
   if (marker) {
     const next = marker.corners.map(({ x, y }) => ({ x: x * scaleX, y: y * scaleY }));
     if (now - lastSeen > 260) corners = null;
@@ -132,15 +141,17 @@ function runCamera(now) {
   }
   if (!corners || now - lastSeen > 320) {
     display.clearRect(0, 0, canvas.width, canvas.height);
-    loadingState('searching', 'Point the camera at the large black square on the field card.');
+    const otherCard = Object.values(exhibits).some(item => item !== exhibit
+      && markers.some(candidate => candidate.id === item.markerId));
+    loadingState('searching', otherCard ? 'Use the ' + exhibitName + ' field card for this viewer.' : searchMessage);
     return;
   }
   const pose = locateMarker(corners, canvas.width, canvas.height);
   if (pose) {
-    const visible = drawGateway(pose);
+    const visible = drawExhibit(pose);
     loadingState('tracking', visible
-      ? 'Gateway anchored. Move around the card to see another side.'
-      : 'Square found. Loading the gateway…');
+      ? exhibit.title + ' anchored. Move around the card to see another side.'
+      : 'Square found. Loading the ' + exhibitName + '…');
   } else {
     display.clearRect(0, 0, canvas.width, canvas.height);
     loadingState('searching', 'Move closer and keep all four corners of the black square visible.');
@@ -194,12 +205,12 @@ function getFrame(row, column) {
   const frame = { image, row, column };
   frameStore.set(key, frame);
   image.decoding = 'async';
-  image.src = 'assets/ar/views/' + key + '.webp';
+  image.src = exhibit.imageFolder + '/' + key + '.webp';
   if (frameStore.size > 25) frameStore.delete(frameStore.keys().next().value);
   return frame;
 }
 
-function drawGateway(pose) {
+function drawExhibit(pose) {
   const { width, height } = canvas;
   display.clearRect(0, 0, width, height);
   const targetColumn = wrap(Math.round(pose.heading * orbitCount / (2 * Math.PI)), orbitCount);
@@ -232,8 +243,8 @@ function drawGateway(pose) {
   if (!frame) return false;
 
   const { image, row } = frame;
-  const scale = pose.pixelsPerMarker * modelUnitsToMarker / capturePixelsPerUnit;
-  const originY = image.naturalHeight / 2 + capturePixelsPerUnit * captureCenterAboveBase * Math.cos(elevations[row] * radians);
+  const scale = pose.pixelsPerMarker * exhibit.unitsToMarker / exhibit.pixelsPerUnit;
+  const originY = image.naturalHeight / 2 + exhibit.pixelsPerUnit * exhibit.captureHeight * Math.cos(elevations[row] * radians);
   display.save();
   display.translate(pose.x, pose.y);
   display.rotate(pose.rotation);

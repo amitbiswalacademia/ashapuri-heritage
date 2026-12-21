@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f1e7">
+  <meta name="description" content="Bring the standing Ashapuri temple to life on a printed page. Scan the marker with your phone camera.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Ashapuri temple in AR">
+  <meta property="og:description" content="Point your phone at the printed field card and view the temple from different sides.">
+  <meta property="og:url" content="https://amitbiswalacademia.github.io/ashapuri-heritage/ar-temple.html">
+  <meta property="og:image" content="https://amitbiswalacademia.github.io/ashapuri-heritage/assets/share.jpg">
+  <link rel="canonical" href="https://amitbiswalacademia.github.io/ashapuri-heritage/ar-temple.html">
+  <link rel="icon" href="assets/temple-mark.png">
+  <link rel="stylesheet" href="style.css?v=ashapuri-detail-2">
+  <link rel="stylesheet" href="ar.css">
+  <script src="assets/ar/cv.js" defer></script>
+  <script src="assets/ar/aruco.js" defer></script>
+  <script src="ar.js?v=temple-card" type="module"></script>
+  <title>The Ashapuri temple in AR</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-inner ar-masthead">
+    <a class="brand" href="index.html"><img src="assets/temple-mark.png" alt="" width="24" height="24"><span>Ashapuri <strong>Heritage</strong></span></a>
+    <a class="quiet-link" href="index.html#ashapuri">Back to the temple</a>
+  </div>
+</header>
+<main id="main" class="shell ar-page">
+  <div class="ar-intro">
+    <div>
+      <p class="eyebrow">Ashapuri Temple Complex · Augmented reality</p>
+      <h1>The temple<br>on the page</h1>
+      <p class="ar-summary">Place the temple field card flat and point your phone at the black square. Walk around the shrine to see the tower, carved porch and stone platform.</p>
+    </div>
+    <div class="ar-actions">
+      <a class="button" href="ar-temple-print.html">Get the field card</a>
+      <a class="quiet-link" href="index.html#ashapuri">Explore without a camera</a>
+    </div>
+  </div>
+
+  <div class="ar-layout">
+    <section class="ar-viewer" aria-label="Temple camera viewer">
+      <header class="ar-viewer-bar">
+        <strong>Camera view</strong>
+        <button type="button" id="ar-start">Start camera</button>
+        <button type="button" id="ar-stop" hidden>Stop camera</button>
+      </header>
+      <div class="ar-stage" id="ar-stage" data-state="idle" data-exhibit="temple">
+        <div class="ar-poster" id="ar-poster">
+          <img src="assets/ar/temple/views/1-00.webp" width="896" height="896" alt="The standing temple, its carved porch and its stone platform">
+        </div>
+        <video id="ar-feed" autoplay muted playsinline aria-hidden="true"></video>
+        <canvas id="ar-overlay" aria-hidden="true"></canvas>
+        <div class="ar-reticle" aria-hidden="true"></div>
+      </div>
+      <p id="ar-status" role="status" aria-live="polite">Start the camera when you have the field card ready.</p>
+      <noscript><p>JavaScript is needed to scan the field card. <a href="index.html#ashapuri">Open the temple viewer</a>.</p></noscript>
+    </section>
+    <aside class="ar-instructions" aria-labelledby="ar-steps">
+      <h2 id="ar-steps">How to scan</h2>
+      <ol>
+        <li>Print the field card or open it on a second screen.</li>
+        <li>Allow camera access and aim at the large black square at the top of the temple card.</li>
+        <li>Move around the card while keeping the whole square visible.</li>
+      </ol>
+      <p>Camera images stay on your device. The AR view uses rendered angles of the survey.</p>
+    </aside>
+  </div>
+</main>
+<footer class="footer">
+  <div class="shell footer-inner">
+    <div><strong>Amit Kumar Biswal</strong><p>Cartography, field capture and 3D heritage documentation.</p></div>
+    <div class="footer-links"><a href="index.html#ashapuri">The standing temple</a><a href="mailto:amitbiswal.academia@gmail.com?subject=Heritage%20documentation%20enquiry">Discuss a project</a></div>
+  </div>
+</footer>
+</body>
+</html>

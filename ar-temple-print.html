@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" class="ar-print-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Display or print the full-size tracking square for the Ashapuri temple AR viewer.">
+  <link rel="icon" href="assets/temple-mark.png">
+  <link rel="stylesheet" href="style.css?v=ashapuri-detail-2">
+  <link rel="stylesheet" href="ar.css?v=a4-card">
+  <script src="ar-print.js" defer></script>
+  <title>Ashapuri temple field card</title>
+</head>
+<body class="ar-print-page">
+<main class="ar-card">
+  <figure class="ar-card-target" aria-label="Aim here">
+    <img src="assets/ar/temple/tracker.png" width="720" height="720" alt="Black and white marker that anchors the standing temple in the camera view" aria-describedby="ar-card-guide">
+  </figure>
+
+  <div class="ar-card-body">
+    <p class="ar-card-guide" id="ar-card-guide"><strong>Aim here</strong> Keep all four corners of the large square in the camera view.</p>
+
+    <div class="ar-card-details">
+      <section class="ar-card-summary" aria-labelledby="ar-card-title">
+        <div class="ar-card-header">
+          <p class="eyebrow">Ashapuri Temple Complex</p>
+          <h1 id="ar-card-title">The standing temple</h1>
+          <p>The tower, carved porch and stone platform at Ashapuri, recorded in a 3D heritage survey by Amit Kumar Biswal.</p>
+        </div>
+        <img class="ar-card-art" src="assets/ar/temple/views/1-00.webp" width="896" height="896" alt="Survey render showing the standing temple and its stone platform">
+      </section>
+
+      <section class="ar-card-launch" aria-labelledby="ar-card-launch-title">
+        <div>
+          <h2 id="ar-card-launch-title">Open the AR viewer</h2>
+          <p>Scan this QR code with your phone, then tap <b>Start camera</b> and aim at the square above.</p>
+        </div>
+        <a href="https://amitbiswalacademia.github.io/ashapuri-heritage/ar-temple.html" aria-label="Open the Ashapuri AR viewer">
+          <img src="assets/ar/temple/launch-qr.png" width="720" height="720" alt="QR code for the Ashapuri temple AR viewer">
+        </a>
+      </section>
+    </div>
+    <footer class="ar-card-footer">
+      <span>Ashapuri Heritage</span>
+      <a href="https://amitbiswalacademia.github.io/ashapuri-heritage/ar-temple.html">amitbiswalacademia.github.io/ashapuri-heritage/ar-temple.html</a>
+    </footer>
+    <div class="ar-print-actions">
+      <a class="quiet-link" href="ar-temple.html">Back to the camera viewer</a>
+      <div class="ar-print-buttons">
+        <a class="button" href="assets/ar/ashapuri-temple-a4.pdf">Download A4 PDF</a>
+        <button class="button" id="print-card" type="button">Print field card</button>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
